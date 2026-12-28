@@ -1,0 +1,71 @@
+<section class="container detail-page">
+  <a routerLink="/shelf" class="back"><span aria-hidden="true">←</span> Back to the shelf</a>
+
+  @if (!book()) {
+    <div class="loading-card card">
+      <span class="loading-mark">✦</span>
+      <p class="loading-note">Looking up the book…</p>
+    </div>
+  } @else {
+    <article class="card detail">
+      <div class="detail-cover">
+        @if (book()!.imageUrl) {
+          <img [src]="book()!.imageUrl" [alt]="'Cover of ' + book()!.title"
+               (error)="$any($event.target).style.display='none'" />
+        } @else {
+          <div class="detail-placeholder" [style.background]="'linear-gradient(145deg, hsl(' + hue() + ' 42% 40%), hsl(' + hue() + ' 48% 28%))'">
+            <span class="placeholder-kicker">BOOKNEST COLLECTION</span>
+            <strong>{{ book()!.title }}</strong>
+            <span class="placeholder-author">{{ book()!.author }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="info">
+        <div class="eyebrow">A BOOK IN YOUR COLLECTION</div>
+        <span class="chip">{{ book()!.category }}</span>
+        <h1>{{ book()!.title }}</h1>
+        <p class="author">Written by <strong>{{ book()!.author }}</strong></p>
+
+        <div class="facts">
+          <div class="fact">
+            <span class="fact-label">Price</span>
+            <strong>{{ book()!.price | number }} <small>PKR</small></strong>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Available copies</span>
+            <strong>{{ book()!.copies }}</strong>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Published</span>
+            <strong>{{ book()!.year }}</strong>
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <h2>About this book</h2>
+          @if (book()!.summary) {
+            <p class="summary">{{ book()!.summary }}</p>
+          } @else {
+            <p class="summary muted-summary">No description has been added for this book yet.</p>
+          }
+        </div>
+
+        <div class="record-id">Collection record <strong>#{{ book()!.id }}</strong></div>
+
+        <div class="actions">
+          <a [routerLink]="['/shelf', book()!.id, 'edit']" class="btn btn-primary">Edit book</a>
+          <button type="button" class="btn btn-danger" (click)="confirming.set(true)">Delete book</button>
+        </div>
+      </div>
+    </article>
+  }
+
+  <bn-confirm-dialog
+    [open]="confirming()"
+    heading="Remove this book?"
+    [message]="book() ? 'You are about to delete this record permanently. This cannot be undone.' : ''"
+    (confirmed)="remove()"
+    (cancelled)="confirming.set(false)"
+  />
+</section>

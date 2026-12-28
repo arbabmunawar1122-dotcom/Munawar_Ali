@@ -1,0 +1,99 @@
+<section class="container narrow">
+  <div class="page-head">
+    <h1>{{ editing() ? 'Edit book' : 'Add a book' }}</h1>
+    <p class="lede">
+      @if (editing()) {
+        Change any detail and press save — the record in the database file
+        is updated immediately.
+      } @else {
+        Fill in the record for your new book. Title, author and category
+        are required; the rest can stay approximate.
+      }
+    </p>
+  </div>
+
+  <form class="card form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="grid-2">
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" type="text" formControlName="title" placeholder="e.g. The Pragmatic Programmer" />
+        @if (invalid('title')) {
+          <p class="error">The title needs at least 2 characters.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="author">Author</label>
+        <input id="author" type="text" formControlName="author" placeholder="e.g. Andrew Hunt" />
+        @if (invalid('author')) {
+          <p class="error">The author needs at least 2 characters.</p>
+        }
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category">
+          @for (c of categories; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="year">Published year</label>
+        <input id="year" type="number" formControlName="year" min="1000" max="2100" />
+        @if (invalid('year')) {
+          <p class="error">Enter a year between 1000 and 2100.</p>
+        }
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="price">Price (PKR)</label>
+        <input id="price" type="number" formControlName="price" min="0" />
+        @if (invalid('price')) {
+          <p class="error">Price cannot be negative.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="copies">Copies owned</label>
+        <input id="copies" type="number" formControlName="copies" min="0" />
+        @if (invalid('copies')) {
+          <p class="error">Copies cannot be negative.</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="imageUrl">Book cover image URL (optional)</label>
+      <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://example.com/book-cover.jpg" />
+      <small class="field-hint">Paste a direct image link ending in .jpg, .png, .webp or another browser-supported image format.</small>
+      @if (invalid('imageUrl')) {
+        <p class="error">Enter a valid image URL starting with http:// or https://.</p>
+      }
+      @if (form.controls.imageUrl.value && !invalid('imageUrl')) {
+        <div class="cover-preview">
+          <img [src]="form.controls.imageUrl.value" alt="Book cover preview"
+               (error)="$any($event.target).style.display='none'" />
+          <span>Cover preview</span>
+        </div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="summary">Summary (optional)</label>
+      <textarea id="summary" formControlName="summary" maxlength="400" placeholder="One or two sentences about the book…"></textarea>
+      @if (invalid('summary')) {
+        <p class="error">Keep the summary under 400 characters.</p>
+      }
+    </div>
+
+    <div class="actions">
+      <a routerLink="/shelf" class="btn btn-ghost">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : (editing() ? 'Save changes' : 'Add to shelf') }}
+      </button>
+    </div>
+  </form>
+</section>

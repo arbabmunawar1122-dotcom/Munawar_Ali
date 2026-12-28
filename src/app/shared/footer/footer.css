@@ -1,0 +1,109 @@
+/* Footer — deep pine night, gold hairline, unified cool palette.
+   Component styles win over the global sheet, so this file is the
+   authoritative look for the footer. */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+  padding: 3rem clamp(1rem, 4vw, 3rem) 1.4rem;
+  color: #d7e4e2;
+  background: linear-gradient(180deg, #123039 0%, #0e2530 68%, #0b1f28 100%);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 4%, rgba(213, 169, 93, .55) 30%, rgba(42, 157, 146, .6) 60%, transparent 96%);
+}
+
+.footer::after {
+  content: '';
+  position: absolute;
+  top: -9rem;
+  left: 50%;
+  width: 44rem;
+  height: 18rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(42, 157, 146, .12), transparent);
+}
+
+.footer-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 0 0 .65rem;
+  color: #fff;
+}
+
+.footer h4 {
+  font-size: .73rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  margin: 0 0 .7rem;
+  color: var(--gold);
+}
+
+.footer p {
+  font-size: .88rem;
+  line-height: 1.7;
+  color: #b6cbc9;
+  margin: 0;
+}
+
+.footer-grid a {
+  display: block;
+  color: #d7e4e2;
+  text-decoration: none;
+  font-size: .9rem;
+  padding: .2rem 0;
+  transition: color .2s ease, padding-left .2s cubic-bezier(.22, 1, .36, 1);
+}
+
+.footer-grid a:hover {
+  color: #fff;
+  padding-left: .3rem;
+  text-decoration: none;
+}
+
+.pill {
+  display: inline-block;
+  border: 1px solid rgba(213, 169, 93, .35);
+  border-radius: 999px;
+  padding: .2rem .7rem;
+  font-size: .78rem;
+  margin: 0 .35rem .4rem 0;
+  color: #e6d3ac;
+  background: rgba(213, 169, 93, .07);
+}
+
+.legal {
+  position: relative;
+  text-align: center;
+  font-size: .78rem;
+  color: #8aa5a3;
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(215, 228, 226, .14);
+}
+
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+}

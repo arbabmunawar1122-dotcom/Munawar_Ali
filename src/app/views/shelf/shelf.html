@@ -1,0 +1,83 @@
+<section class="container">
+  <div class="row-between page-head">
+    <div>
+      <h1>The Shelf</h1>
+      <p class="lede">
+        Every book recorded in BookNest. Search by title or author, or
+        narrow the wall by category.
+      </p>
+    </div>
+    @if (auth.isAdmin()) { <a routerLink="/shelf/new" class="btn btn-accent">+ Add book</a> }
+  </div>
+
+  <div class="toolbar card">
+    <input
+      class="search"
+      type="search"
+      placeholder="Search by title or author…"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+      aria-label="Search books"
+    />
+    <select
+      [value]="category()"
+      (change)="category.set($any($event.target).value)"
+      aria-label="Filter by category"
+    >
+      <option value="All">All categories</option>
+      @for (c of categories; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+    <span class="count">{{ visible().length }} shown</span>
+  </div>
+
+  @if (loading()) {
+    <p class="loading-note">Opening the shelves…</p>
+  } @else if (visible().length === 0) {
+    <div class="empty card">
+      <h3>Nothing matches yet</h3>
+      <p>Try a different search, or add the book you were looking for.</p>
+      @if (auth.isAdmin()) { <a routerLink="/shelf/new" class="btn btn-primary">Add a book</a> }
+    </div>
+  } @else {
+    <div class="wall">
+      @for (book of visible(); track book.id) {
+        <article class="card tile">
+          <div class="cover-wrap">
+            @if (book.imageUrl) {
+              <img class="book-cover" [src]="book.imageUrl" [alt]="'Cover of ' + book.title" loading="lazy"
+                   (error)="$any($event.target).style.display='none'" />
+            } @else {
+              <div class="cover-placeholder" [style.background]="'linear-gradient(145deg, hsl(' + hue(book.title) + ' 42% 40%), hsl(' + hue(book.title) + ' 48% 28%))'">
+                <span>{{ book.title }}</span>
+              </div>
+            }
+          </div>
+          <div class="tile-body">
+            <span class="chip">{{ book.category }}</span>
+            <h3>{{ book.title }}</h3>
+            <p class="author">by {{ book.author }} · {{ book.year }}</p>
+            <p class="meta">
+              <strong>{{ book.price | number }}</strong> PKR
+              · {{ book.copies }} {{ book.copies === 1 ? 'copy' : 'copies' }}
+            </p>
+            <div class="tile-actions">
+              <a [routerLink]="['/shelf', book.id]" class="btn btn-ghost btn-small">View</a>
+              @if (auth.isAdmin()) { <a [routerLink]="['/shelf', book.id, 'edit']" class="btn btn-ghost btn-small">Edit</a>
+              <button type="button" class="btn btn-danger btn-small" (click)="askToDelete(book)">Delete</button> }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  <bn-confirm-dialog
+    [open]="pending() !== null"
+    heading="Remove this book?"
+    [message]="pendingMessage()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="closeDialog()"
+  />
+</section>

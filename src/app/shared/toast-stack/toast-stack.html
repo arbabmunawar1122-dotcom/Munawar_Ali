@@ -1,0 +1,9 @@
+<div class="stack" role="status" aria-live="polite">
+  @for (toast of toasts(); track toast.id) {
+    <button class="toast" [class]="'toast ' + toast.kind" (click)="notifier.dismiss(toast.id)">
+      <span class="dot"></span>
+      <span class="text">{{ toast.text }}</span>
+      <span class="x" aria-hidden="true">&times;</span>
+    </button>
+  }
+</div>

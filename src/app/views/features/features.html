@@ -1,0 +1,44 @@
+<section class="container">
+  <div class="page-head">
+    <h1>What BookNest does</h1>
+    <p class="lede">
+      Six small things, done properly. Everything below is running in this
+      app right now — open the shelf and try each one.
+    </p>
+  </div>
+
+  <div class="feature-grid">
+    @for (f of items; track f.title) {
+      <article class="card feature">
+        <div class="glyph">
+          @switch (f.icon) {
+            @case ('floppy') {
+              <svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3zm3 3h6v4H8V6zm0 8h8v6H8v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            }
+            @case ('search') {
+              <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.6"/></svg>
+            }
+            @case ('tags') {
+              <svg viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9V4zm3.5 3.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            }
+            @case ('pencil') {
+              <svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16l-1 4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            }
+            @case ('shield') {
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            }
+            @case ('bell') {
+              <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            }
+          }
+        </div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </article>
+    }
+  </div>
+
+  <div class="try-band">
+    <a routerLink="/shelf" class="btn btn-primary">Try it on the shelf</a>
+  </div>
+</section>

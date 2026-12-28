@@ -1,0 +1,42 @@
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+}
+
+.feature {
+  padding: 1.5rem 1.6rem;
+}
+
+.glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(27, 77, 62, 0.1);
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.glyph svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature h3 {
+  margin: 0 0 0.45rem;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.try-band {
+  text-align: center;
+  margin-top: 2.4rem;
+}

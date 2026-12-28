@@ -1,0 +1,50 @@
+<section class="container narrow">
+  <div class="page-head">
+    <h1>About BookNest</h1>
+    <p class="lede">
+      BookNest started as a simple question: where exactly is that book I
+      lent to my cousin? Instead of sticky notes and half-remembered
+      shelves, this app keeps one clean list you can actually search.
+    </p>
+  </div>
+
+  <div class="story card">
+    <h2>The idea</h2>
+    <p>
+      Most people don't run a real library — they own a few dozen books
+      scattered across rooms, bags and friends' houses. BookNest is sized
+      for that reality. One page lists everything, one form adds or edits a
+      record, and one click retires a book you no longer own.
+    </p>
+    <p>
+      Behind the scenes the catalogue lives in a plain database file. The
+      Angular front end talks to a small REST API, and every create, update
+      or delete is written to disk immediately. Close the tab, shut down the
+      laptop, come back tomorrow — the list is exactly as you left it.
+    </p>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step card">
+      <span class="num">1</span>
+      <h3>Record</h3>
+      <p>Add each book you own with its author, category, price and copy count.</p>
+    </div>
+    <div class="step card">
+      <span class="num">2</span>
+      <h3>Review</h3>
+      <p>Open a book to see its full record, then edit anything that changed.</p>
+    </div>
+    <div class="step card">
+      <span class="num">3</span>
+      <h3>Relax</h3>
+      <p>Search or filter the shelf any time; the data file does the remembering.</p>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <p>Ready to catalogue your own shelves?</p>
+    <a routerLink="/shelf/new" class="btn btn-accent">Add a book</a>
+  </div>
+</section>

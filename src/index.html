@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BookNest — Personal Library Manager</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookNest is a small personal library manager: keep track of the books you own, add new ones, edit details and never lose a record.">
+  <meta name="theme-color" content="#0d2f3d">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       BookNest preloader — inline so it paints before any bundle.
+       Faded out by main.ts once Angular has bootstrapped.
+       ============================================================ */
+    #bn-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: grid; place-items: center;
+      overflow: hidden;
+      background: linear-gradient(125deg, #0c2e3c 0%, #124e52 55%, #176b68 100%);
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    body.bn-booting { overflow: hidden; }
+    #bn-loader::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 90% at 50% 38%, transparent 52%, rgba(5, 23, 30, .55));
+    }
+    /* drifting glow orbs */
+    .bnl-orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+    .bnl-orb--a {
+      width: 30rem; height: 30rem; top: -10rem; left: -8rem; opacity: .5;
+      background: radial-gradient(circle, rgba(93, 196, 182, .5), transparent 65%);
+      animation: bnl-drift 16s ease-in-out infinite alternate;
+    }
+    .bnl-orb--b {
+      width: 26rem; height: 26rem; bottom: -9rem; right: -7rem; opacity: .45;
+      background: radial-gradient(circle, rgba(213, 169, 93, .42), transparent 65%);
+      animation: bnl-drift 20s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes bnl-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5rem, 3.5rem, 0) scale(1.15); } }
+    /* floating dust */
+    .bnl-dust i {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(213, 169, 93, .8); filter: blur(.6px); opacity: 0;
+      animation: bnl-rise 7s linear infinite;
+    }
+    .bnl-dust i:nth-child(1) { left: 14%; bottom: -4%; animation-delay: 0s; }
+    .bnl-dust i:nth-child(2) { left: 26%; bottom: -4%; width: 3px; height: 3px; background: rgba(140, 214, 200, .9); animation-delay: 1.6s; }
+    .bnl-dust i:nth-child(3) { left: 48%; bottom: -4%; animation-delay: 3.2s; }
+    .bnl-dust i:nth-child(4) { left: 68%; bottom: -4%; width: 3px; height: 3px; background: rgba(140, 214, 200, .9); animation-delay: .8s; }
+    .bnl-dust i:nth-child(5) { left: 82%; bottom: -4%; animation-delay: 2.4s; }
+    .bnl-dust i:nth-child(6) { left: 91%; bottom: -4%; width: 3px; height: 3px; animation-delay: 4.4s; }
+    @keyframes bnl-rise {
+      0% { transform: translateY(0); opacity: 0; }
+      12% { opacity: .65; }
+      82% { opacity: .5; }
+      100% { transform: translateY(-74vh) rotate(160deg); opacity: 0; }
+    }
+    /* scene */
+    .bnl-scene { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 1.5rem; }
+    /* books settling onto a shelf */
+    .bnl-shelf { position: relative; display: flex; align-items: flex-end; gap: 8px; height: 96px; margin-bottom: 2.1rem; animation: bnl-settle 3.2s ease-in-out 1.3s infinite; }
+    .bnl-shelf::after {
+      content: ''; position: absolute; right: -14px; bottom: -10px; left: -14px; height: 3px;
+      border-radius: 99px; background: linear-gradient(90deg, rgba(213, 169, 93, 0), rgba(213, 169, 93, .85), rgba(213, 169, 93, 0));
+      transform: scaleX(0); animation: bnl-shelf-in .7s cubic-bezier(.22, 1, .36, 1) .85s forwards;
+    }
+    .bnl-book {
+      position: relative; width: 32px; border-radius: 5px 5px 2px 2px;
+      box-shadow: inset -6px 0 0 rgba(0, 0, 0, .12), 0 12px 26px -8px rgba(0, 0, 0, .55);
+      opacity: 0;
+    }
+    .bnl-book--a { height: 88px; background: linear-gradient(90deg, #f7f3ea, #e3dccb); transform: translateY(-130px) rotate(-7deg); animation: bnl-drop .8s cubic-bezier(.34, 1.45, .64, 1) .25s forwards; }
+    .bnl-book--b { height: 72px; background: linear-gradient(90deg, #cd7347, #a95836); transform: translateY(-130px) rotate(6deg); animation: bnl-drop .8s cubic-bezier(.34, 1.45, .64, 1) .45s forwards; }
+    .bnl-book--c { height: 60px; background: linear-gradient(90deg, #d5a95d, #b98a2f); transform: translateY(-130px) rotate(-5deg); animation: bnl-drop .8s cubic-bezier(.34, 1.45, .64, 1) .62s forwards; }
+    .bnl-book--a::before {
+      content: ''; position: absolute; top: 7px; right: 4px; width: 9px; height: 22px;
+      background: linear-gradient(#c2693f, #a95836); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+    }
+    @keyframes bnl-drop { to { opacity: 1; transform: translateY(0) rotate(0deg); } }
+    @keyframes bnl-shelf-in { to { transform: scaleX(1); } }
+    @keyframes bnl-settle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    /* wordmark */
+    .bnl-wordmark { display: flex; font: 600 2.7rem/1.1 'Fraunces', Georgia, 'Times New Roman', serif; letter-spacing: -.02em; }
+    .bnl-wordmark span { opacity: 0; transform: translateY(16px); animation: bnl-letter .6s cubic-bezier(.22, 1, .36, 1) forwards; animation-delay: calc(.7s + var(--i) * .055s); }
+    .bnl-wordmark span:nth-child(n+5) { color: #e9c987; }
+    @keyframes bnl-letter { to { opacity: 1; transform: translateY(0); } }
+    .bnl-wordmark span { color: #f7f3ea; }
+    /* tagline */
+    .bnl-tagline {
+      margin: .9rem 0 0 -.34em; color: #9fcac2; opacity: 0;
+      font: 700 .62rem 'Inter', 'Segoe UI', system-ui, sans-serif;
+      text-transform: uppercase; letter-spacing: .5em;
+      animation: bnl-track .9s ease .95s forwards;
+    }
+    @keyframes bnl-track { to { opacity: .9; letter-spacing: .34em; } }
+    /* progress shimmer */
+    .bnl-progress {
+      width: 176px; height: 3px; margin-top: 1.7rem; border-radius: 99px; overflow: hidden;
+      background: rgba(255, 255, 255, .14);
+    }
+    .bnl-progress span {
+      display: block; width: 45%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, rgba(213, 169, 93, 0), #d5a95d 45%, #e9c987 55%, rgba(213, 169, 93, 0));
+      animation: bnl-slide 1.5s ease-in-out infinite;
+    }
+    @keyframes bnl-slide { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
+    /* status line */
+    .bnl-status { display: flex; align-items: baseline; margin: .85rem 0 0; color: #7fa8a2; font: 500 .74rem 'Inter', 'Segoe UI', system-ui, sans-serif; letter-spacing: .06em; }
+    .bnl-status span { width: 4px; animation: bnl-dot 1.4s ease-in-out infinite; }
+    .bnl-status span:nth-child(2) { animation-delay: .2s; }
+    .bnl-status span:nth-child(3) { animation-delay: .4s; }
+    @keyframes bnl-dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+    /* exit state (added by main.ts) */
+    #bn-loader.bn-loader--done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #bn-loader.bn-loader--done .bnl-scene { transform: translateY(-16px); opacity: 0; transition: transform .55s ease, opacity .5s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .bnl-orb, .bnl-dust i, .bnl-shelf, .bnl-shelf::after, .bnl-book,
+      .bnl-wordmark span, .bnl-tagline, .bnl-progress span, .bnl-status span { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .bnl-shelf::after { transform: scaleX(1) !important; }
+    }
+  </style>
+</head>
+<body class="bn-booting">
+  <div id="bn-loader" role="status" aria-label="BookNest is opening">
+    <div class="bnl-orb bnl-orb--a" aria-hidden="true"></div>
+    <div class="bnl-orb bnl-orb--b" aria-hidden="true"></div>
+    <div class="bnl-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bnl-scene">
+      <div class="bnl-shelf" aria-hidden="true">
+        <span class="bnl-book bnl-book--a"></span>
+        <span class="bnl-book bnl-book--b"></span>
+        <span class="bnl-book bnl-book--c"></span>
+      </div>
+      <div class="bnl-wordmark" aria-hidden="true">
+        <span style="--i:0">B</span><span style="--i:1">o</span><span style="--i:2">o</span><span style="--i:3">k</span><span style="--i:4">N</span><span style="--i:5">e</span><span style="--i:6">s</span><span style="--i:7">t</span>
+      </div>
+      <p class="bnl-tagline">Personal Library Manager</p>
+      <div class="bnl-progress"><span></span></div>
+      <p class="bnl-status">Opening the shelves<span>.</span><span>.</span><span>.</span></p>
+    </div>
+  </div>
+  <app-root></app-root>
+</body>
+</html>

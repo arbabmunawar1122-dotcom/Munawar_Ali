@@ -1,0 +1,38 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">Digital Library</p>
+      <h1>Discover, borrow, &amp; dive into the books you want effortlessly.</h1>
+      <p class="sub">Explore your collection, discover your next favourite read, and keep every book organised in one beautiful digital library.</p>
+      <div class="hero-actions">
+        <a routerLink="/shelf" class="btn btn-primary">Explore Your Books <span aria-hidden="true">➜</span></a>
+        <a routerLink="/shelf/new" class="btn btn-accent">Add a Book</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Decorative digital library illustration">
+      <div class="art-glow"></div><div class="library-panel"><div class="panel-line long"></div><div class="panel-line"></div><div class="panel-line short"></div><div class="panel-shelf"></div></div>
+      <div class="bookmark"></div><div class="book-stack"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="floating-tag audio"><span>♫</span><div><b>Audio Books</b><small>Explore your library</small></div></div>
+      <div class="floating-tag novels"><span>▣</span><div><b>Great Stories</b><small>Waiting to be read</small></div></div>
+    </div>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat"><strong>{{ totalBooks() }}+</strong><span>books in your library</span></div>
+  <div class="stat"><strong>{{ totalCategories() }}+</strong><span>genres to explore</span></div>
+  <div class="stat"><strong>{{ totalCopies() }}+</strong><span>copies on your shelf</span></div>
+</section>
+<section class="container featured-section">
+  <div class="row-between"><h2>Fresh on the shelf</h2><a routerLink="/shelf" class="see-all">See all books →</a></div>
+  @if (loading()) { <p class="loading-note">Opening the shelves…</p> } @else {
+    @if (featured().length > 0) {
+      <div class="teaser">@for (book of featured(); track book.id) {
+        <a class="card mini" [routerLink]="['/shelf', book.id]">
+          @if (book.imageUrl) { <img class="mini-cover" [src]="book.imageUrl" [alt]="'Cover of ' + book.title" loading="lazy" (error)="$any($event.target).style.display='none'" /> }
+          @else { <span class="spine" [style.background]="'linear-gradient(180deg, hsl(' + hue(book.title) + ' 42% 40%), hsl(' + hue(book.title) + ' 48% 28%))'"></span> }
+          <span class="mini-body"><strong>{{ book.title }}</strong><em>{{ book.author }}</em><span class="chip">{{ book.category }}</span></span>
+        </a>
+      }</div>
+    } @else { <div class="card empty-home"><h3>Your reading collection starts here.</h3><p>Add your first book and its cover to build your digital shelf.</p><a routerLink="/shelf/new" class="btn btn-primary">Add your first book</a></div> }
+  }
+</section>

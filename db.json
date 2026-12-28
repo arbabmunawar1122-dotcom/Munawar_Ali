@@ -1,0 +1,126 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "category": "Technology",
+      "price": 950,
+      "copies": 6,
+      "year": 2008,
+      "summary": "A handbook of agile software craftsmanship with practical rules for writing readable, maintainable code."
+    },
+    {
+      "id": "2",
+      "title": "Ikigai",
+      "author": "Hector Garcia",
+      "category": "Self-Help",
+      "price": 720,
+      "copies": 9,
+      "year": 2016,
+      "summary": "Lessons from Okinawa on finding purpose, staying active and living a long, calm life."
+    },
+    {
+      "id": "3",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "category": "History",
+      "price": 1150,
+      "copies": 4,
+      "year": 2011,
+      "summary": "A sweeping retelling of how humans went from foraging bands to global societies."
+    },
+    {
+      "id": "4",
+      "title": "The Hobbit",
+      "author": "J. R. R. Tolkien",
+      "category": "Fiction",
+      "price": 640,
+      "copies": 11,
+      "year": 1937,
+      "summary": "Bilbo Baggins leaves his cosy hole for a dragon, a ring and an adventure he never asked for."
+    },
+    {
+      "id": "5",
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "category": "Self-Help",
+      "price": 880,
+      "copies": 7,
+      "year": 2016,
+      "summary": "Rules for focused success in a distracted world, and why concentration is a competitive edge."
+    },
+    {
+      "id": "6",
+      "title": "The Lean Startup",
+      "author": "Eric Ries",
+      "category": "Business",
+      "price": 1100,
+      "copies": 5,
+      "year": 2011,
+      "summary": "How startups can build products customers actually want using validated learning and quick iterations."
+    },
+    {
+      "id": "7",
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "category": "Science",
+      "price": 799,
+      "copies": 8,
+      "year": 1988,
+      "summary": "Black holes, big bangs and the shape of time, explained for curious non-physicists."
+    },
+    {
+      "id": "8",
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "category": "Biography",
+      "price": 1350,
+      "copies": 3,
+      "year": 2011,
+      "summary": "The authorized biography of Apple's co-founder: obsessive, brilliant, difficult and transformative."
+    },
+    {
+      "title": "munawar chai wala ",
+      "author": "10",
+      "category": "Business",
+      "price": 125,
+      "copies": 1,
+      "year": 2026,
+      "summary": "kya chaiiiii hn\n",
+      "id": "qwi-mih"
+    },
+    {
+      "title": "The Power of Reading Books",
+      "author": "15",
+      "category": "Self-Help",
+      "price": 1242,
+      "copies": 1,
+      "year": 2026,
+      "summary": "i love you ",
+      "id": "pnlx_1T"
+    },
+    {
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "category": "Technology",
+      "price": 3536,
+      "copies": 44,
+      "year": 2021,
+      "summary": "I Love This Books",
+      "imageUrl": "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg?utm_source=chatgpt.com",
+      "id": "DvJMfNE"
+    },
+    {
+      "title": "Arbab Ki Book",
+      "author": "15",
+      "category": "Technology",
+      "price": 1234,
+      "copies": 1,
+      "year": 2014,
+      "summary": "hy",
+      "imageUrl": "https://assets.blurb.com/_astro/paperbacks-hardcovers.D5Abrnqy.png",
+      "id": "-YI7wZP"
+    }
+  ]
+}
