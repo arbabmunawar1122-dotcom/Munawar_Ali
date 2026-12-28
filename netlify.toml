@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  # Angular's application builder writes the browser files here, not to dist/.
+  publish = "dist/booknest/browser"
+
+# Routes such as /shelf are handled by the Angular router in the browser, so
+# opening or refreshing one directly has to serve the app shell.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
