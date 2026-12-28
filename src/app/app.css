@@ -1,54 +1,6 @@
-/* Root shell: layout, ambient backdrop, routed-page entrance */
+/* Root shell layout */
 
 .page-host {
   flex: 1;
   width: 100%;
-}
-
-/* Soft aurora blobs drifting behind everything (above body bg, below content) */
-.bn-ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.bn-ambient::before,
-.bn-ambient::after {
-  content: '';
-  position: absolute;
-  width: 46rem;
-  height: 46rem;
-  border-radius: 50%;
-  filter: blur(90px);
-}
-
-.bn-ambient::before {
-  top: -18rem;
-  left: -14rem;
-  background: radial-gradient(circle, rgba(42, 157, 146, .15), transparent 65%);
-  animation: bn-drift 26s ease-in-out infinite alternate;
-}
-
-.bn-ambient::after {
-  right: -13rem;
-  bottom: -20rem;
-  background: radial-gradient(circle, rgba(196, 113, 74, .12), transparent 65%);
-  animation: bn-drift 32s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes bn-drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(6rem, 4rem, 0) scale(1.12); }
-}
-
-/* Routed pages glide in on every navigation */
-.page-host > * {
-  animation: bn-page-in .55s cubic-bezier(.22, 1, .36, 1) both;
-}
-
-@keyframes bn-page-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
 }
